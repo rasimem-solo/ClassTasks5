@@ -18,8 +18,8 @@ namespace CardApp
             }
         }
 
-        public CreditCard(int id, string cardNumber, decimal balance, string bank, decimal limit)
-            : base(id, cardNumber, balance, bank)
+        public CreditCard(int id, string cardNumber, decimal balance, decimal limit)
+            : base(id, cardNumber, balance)
         {
             Limit = limit;
         }
@@ -47,7 +47,7 @@ namespace CardApp
 
         public override string ToString()
         {
-            return $"Credit Card | Id: {Id} | Bank: {Bank} | Number: {this.MaskCardNumber()} | Balance: {Balance} | Limit: {Limit} | Bonus: {Bonus}";
+            return $"Credit Card | Id: {Id} | Number: {this.MaskCardNumber()} | Balance: {Balance} | Limit: {Limit} | Bonus: {Bonus}";
         }
     }
 }

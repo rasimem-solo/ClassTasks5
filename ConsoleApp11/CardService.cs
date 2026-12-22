@@ -6,7 +6,6 @@ using System;
 
 namespace CardApp
 {
-
     class CardService : ICardService
     {
         private static Card[] cards = new Card[0];

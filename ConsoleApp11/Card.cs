@@ -2,28 +2,18 @@
 using System.Collections.Generic;
 using System.Text;
 
+using System;
+using System.Linq;
+
 namespace CardApp
 {
     abstract class Card
     {
         private string cardNumber = "";
-        private string bank = "";
 
         public int Id { get; set; }
         public decimal Balance { get; protected set; }
-        public decimal Bonus { get; set; }
-
-        public string Bank
-        {
-            get { return bank; }
-            set
-            {
-                if (value == "ABB" || value == "Kapital" || value == "Leo")
-                    bank = value;
-                else
-                    Console.WriteLine("Bank must be ABB, Kapital or Leo");
-            }
-        }
+        public decimal Bonus { get; protected set; }
 
         public string CardNumber
         {
@@ -37,12 +27,11 @@ namespace CardApp
             }
         }
 
-        public Card(int id, string cardNumber, decimal balance, string bank)
+        public Card(int id, string cardNumber, decimal balance)
         {
             Id = id;
             CardNumber = cardNumber;
             Balance = balance;
-            Bank = bank;
         }
 
         public abstract bool WithDraw(decimal amount);

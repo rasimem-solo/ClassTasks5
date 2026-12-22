@@ -29,9 +29,6 @@ while (true)
         Console.Write("Balance: ");
         bool balanceOk = decimal.TryParse(Console.ReadLine(), out decimal balance);
 
-        Console.Write("Bank (ABB, Kapital, Leo): ");
-        string bank = Console.ReadLine();
-
         if (!idOk || !balanceOk || balance < 0)
         {
             Console.WriteLine("Id or balance is wrong");
@@ -42,7 +39,7 @@ while (true)
 
         if (type == "1")
         {
-            card = new DebitCard(id, number, balance, bank);
+            card = new DebitCard(id, number, balance);
         }
         else if (type == "2")
         {
@@ -55,7 +52,7 @@ while (true)
                 continue;
             }
 
-            card = new CreditCard(id, number, balance, bank, limit);
+            card = new CreditCard(id, number, balance, limit);
         }
         else
         {
@@ -63,7 +60,7 @@ while (true)
             continue;
         }
 
-        if (card.CardNumber != "" && card.Bank != "")
+        if (card.CardNumber != "")
             service.AddCard(card);
     }
     else if (choice == "2")
